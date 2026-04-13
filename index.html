@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suite de Fibonacci</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #aaa;
+            margin-bottom: 32px;
+            font-size: 1rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        label {
+            font-size: 1rem;
+        }
+
+        input[type="number"] {
+            width: 80px;
+            padding: 10px 12px;
+            border: 2px solid #555;
+            border-radius: 8px;
+            background: #1a1a2e;
+            color: #fff;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus {
+            border-color: #ffd200;
+        }
+
+        button {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.3s;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .btn-generate {
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            color: #1a1a2e;
+            font-weight: 700;
+        }
+
+        .btn-generate:hover {
+            box-shadow: 0 4px 20px rgba(255, 210, 0, 0.4);
+        }
+
+        .btn-reset {
+            background: #333;
+            color: #ccc;
+        }
+
+        .btn-reset:hover {
+            background: #444;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 16px 12px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.4s ease both;
+        }
+
+        .card .index {
+            font-size: 0.75rem;
+            color: #ffd200;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .card .value {
+            font-size: 1.1rem;
+            word-break: break-all;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <h1>Suite de Fibonacci</h1>
+    <p class="subtitle">F(n) = F(n-1) + F(n-2)</p>
+
+    <div class="controls">
+        <label for="count">Nombre de termes :</label>
+        <input type="number" id="count" value="20" min="1" max="100">
+        <button class="btn-generate" onclick="generate()">Afficher</button>
+        <button class="btn-reset" onclick="reset()">Effacer</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <script>
+        function fibonacci(n) {
+            const seq = [];
+            let a = 0n, b = 1n;
+            for (let i = 0; i < n; i++) {
+                seq.push(a);
+                [a, b] = [b, a + b];
+            }
+            return seq;
+        }
+
+        function generate() {
+            const n = Math.min(Math.max(parseInt(document.getElementById('count').value) || 1, 1), 100);
+            document.getElementById('count').value = n;
+            const seq = fibonacci(n);
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+
+            seq.forEach((val, i) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.animationDelay = `${i * 40}ms`;
+                card.innerHTML = `
+                    <div class="index">F(${i})</div>
+                    <div class="value">${val.toString()}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function reset() {
+            document.getElementById('grid').innerHTML = '';
+            document.getElementById('count').value = 20;
+        }
+
+        generate();
+    </script>
+</body>
+</html>
